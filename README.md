@@ -1,16 +1,52 @@
-# React + Vite
+MovieShelf is a React application built with Vite that allows users to explore popular movies, search for films, and save favorites using real-time data from The Movie Database (TMDB) API. This project demonstrates API integration, state management, conditional rendering, and persistent storage using localStorage.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ Features
 
-Currently, two official plugins are available:
+Browse Popular Movies
+Fetches and displays trending movies from the TMDB API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Search Movies
+Search for movies by title with live results.
 
-## React Compiler
+Movie Posters
+Displays real movie posters pulled directly from TMDB.
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Favorites
+Save and remove favorite movies. Favorites persist across page refreshes using localStorage.
 
-## Expanding the ESLint configuration
+Favorites Page
+View all saved movies on a dedicated /favorites route.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Loading & Error States
+User-friendly loading indicators and error messages improve the overall experience.
+
+ Technologies Used
+
+React
+
+Vite
+
+React Router
+
+TMDB API
+
+JavaScript (ES6+)
+
+CSS
+
+Learning Outcomes
+
+This project reinforces:
+
+Consuming third-party APIs
+
+Managing global state in React
+
+Passing data through components
+
+Using localStorage for persistence
+
+Handling loading and error states gracefully
+ Notes
+
+This project was built as part of a React curriculum assignment focused on API integration and front-end application design. It serves as a strong portfolio example of building dynamic, data-driven user interfaces.

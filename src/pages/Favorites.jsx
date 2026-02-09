@@ -1,24 +1,28 @@
-import MovieGrid from '../components/MovieGrid';
+import { useEffect, useState } from "react";
+import MovieGrid from "../components/MovieGrid";
+import { getFavorites } from "../utils/favorites";
 
 function Favorites() {
-  // Placeholder - students will implement localStorage retrieval
-  const favoriteMovies = [];
+  const [favorites, setFavorites] = useState([]);
+
+  useEffect(() => {
+    setFavorites(getFavorites());
+  }, []);
 
   return (
     <main className="main-content">
       <div className="content-header">
-        <h2>My Favorites</h2>
-        <p>Your saved movies collection</p>
+        <h2>Favorites</h2>
+        <p>Your saved movies</p>
       </div>
-      {favoriteMovies.length > 0 ? (
-        <MovieGrid movies={favoriteMovies} />
+
+      {favorites.length === 0 ? (
+        <p style={{ padding: "1rem" }}>No favorites yet. Add some from Home.</p>
       ) : (
-        <div className="empty-state">
-          <p>No favorite movies yet. Start adding some from the home page!</p>
-        </div>
+        <MovieGrid movies={favorites} />
       )}
     </main>
   );
-};
+}
 
 export default Favorites;

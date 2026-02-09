@@ -1,22 +1,39 @@
+import { useEffect, useState } from "react";
+import { isFavorite, toggleFavorite } from "../utils/favorites";
+
 function MovieCard({ movie }) {
+  const posterUrl = movie.poster_path
+    ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+    : "/placeholder-poster.jpg";
+  const [favorite, setFavorite] = useState(false);
+
+  useEffect(() => {
+    setFavorite(isFavorite(movie.id));
+  }, [movie.id]);
+
+  function handleFavoriteClick() {
+    toggleFavorite(movie);
+    setFavorite(isFavorite(movie.id));
+  }
+
   return (
     <div className="movie-card">
-      <div className="movie-poster">
-        <img 
-          src="https://placehold.co/300x450/667eea/ffffff?text=Movie+Poster" 
-          alt={movie.title}
-        />
-      </div>
+      <img
+        src={posterUrl}
+        alt={movie.title}
+        className="movie-poster"
+      />
+      <button onClick={handleFavoriteClick} className="favorite-button">
+        {favorite ? "Remove Favorite" : "Add to Favorites"}
+      </button>
+
       <div className="movie-info">
-        <h3 className="movie-title">{movie.title}</h3>
-        <div className="movie-details">
-          <span className="movie-rating">⭐ {movie.vote_average}</span>
-          <span className="movie-year">{movie.release_date.substring(0, 4)}</span>
-        </div>
-        <button className="favorite-button">♡ Add to Favorites</button>
+        <h3>{movie.title}</h3>
+        <p>Rating: {movie.vote_average}</p>
+        <p>Release: {movie.release_date}</p>
       </div>
     </div>
   );
-};
+}
 
 export default MovieCard;
